@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Plant Health & Environmental Monitoring - IoT Presentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070d14;
+      --card-bg: #0f1924;
+      --border-color: #1e2f42;
+      --accent-green: #10b981;
+      --accent-cyan: #06b6d4;
+      --accent-amber: #f59e0b;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: #f1f5f9;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Subtle Tech Grid Background */
+    .tech-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+    }
+
+    /* Slide Transitions */
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      pointer-events: none;
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4.5rem 2rem 5rem 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .slide {
+        padding: 4.5rem 4rem 5rem 4rem;
+      }
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Custom Scrollbar for Notes */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a111a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a5f;
+      border-radius: 3px;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.15); }
+      50% { box-shadow: 0 0 28px rgba(16, 185, 129, 0.35); }
+    }
+
+    .glow-card {
+      animation: pulseGlow 4s infinite ease-in-out;
+    }
+
+    /* Custom Range Slider */
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      --slider-color: #10b981;
+      --slider-glow: rgba(16, 185, 129, 0.8);
+      --slider-pct: 55%;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 22px;
+      width: 22px;
+      border-radius: 50%;
+      background: var(--slider-color);
+      cursor: pointer;
+      margin-top: -8px;
+      box-shadow: 0 0 12px var(--slider-glow);
+      border: 2px solid #fff;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    input[type=range]::-moz-range-thumb {
+      height: 22px;
+      width: 22px;
+      border-radius: 50%;
+      background: var(--slider-color);
+      cursor: pointer;
+      box-shadow: 0 0 12px var(--slider-glow);
+      border: 2px solid #fff;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 6px;
+      cursor: pointer;
+      background: linear-gradient(to right, var(--slider-color) 0%, var(--slider-color) var(--slider-pct), #1e2f42 var(--slider-pct), #1e2f42 100%);
+      border-radius: 999px;
+    }
+    input[type=range]::-moz-range-track {
+      width: 100%;
+      height: 6px;
+      cursor: pointer;
+      background: linear-gradient(to right, var(--slider-color) 0%, var(--slider-color) var(--slider-pct), #1e2f42 var(--slider-pct), #1e2f42 100%);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="tech-grid h-screen w-screen relative">
+
+  <!-- Top Header Bar -->
+  <header class="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 md:px-8 py-3.5 bg-[#070d14]/85 backdrop-blur-md border-b border-slate-800/70">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 22v-9m0 0c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z"/>
+        </svg>
+      </div>
+      <div>
+        <span class="text-[11px] font-mono-code text-emerald-400 font-semibold tracking-wider uppercase block">IoT Project Presentation</span>
+        <h1 class="text-xs md:text-sm font-bold text-slate-200">Smart Plant Health & Environmental Monitoring</h1>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2.5">
+      <span id="slideCounter" class="text-xs font-mono-code bg-slate-800/90 text-emerald-400 px-3 py-1 rounded-full border border-slate-700">
+        Slide 1 / 10
+      </span>
+      <button onclick="toggleOverview()" title="Slide Overview Grid (G)" class="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+      </button>
+      <button onclick="toggleFullscreen()" title="Toggle Fullscreen (F)" class="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Progress Bar -->
+  <div class="fixed top-[61px] left-0 right-0 h-1 bg-slate-900 z-30">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-500 transition-all duration-300" style="width: 10%;"></div>
+  </div>
+
+  <!-- ==================== SLIDES CONTAINER ==================== -->
+  <main id="slidesContainer" class="relative w-full h-full overflow-y-auto">
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide active" data-title="Project Introduction" data-notes="Welcome Dr. Hany H. Ahmad and Eng. Maha. Today we present our IoT course project: Smart Plant Health and Environmental Monitoring System powered by ESP32. Beyond basic sensor readings, this architecture focuses on hardware longevity, ultra-low power consumption via Deep Sleep, real-time cloud telemetry, and intelligent anti-spam alerting.">
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-semibold mb-5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Internet of Things (IoT) &amp; Embedded Systems</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-white leading-tight mb-4">
+          Smart Plant Health &amp;
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400 mt-1">
+            Environmental Monitoring
+          </span>
+        </h1>
+        <p class="text-slate-400 text-sm sm:text-base md:text-lg max-w-3xl mx-auto mb-8 leading-relaxed">
+          An end-to-end IoT architecture combining precision environmental sensing, <span class="font-mono-code text-cyan-400">Deep Sleep</span> power management, real-time cloud analytics, and context-aware notifications.
+        </p>
+
+        <!-- Course & Supervision Metadata -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-4xl mx-auto text-left mb-3.5">
+          <div class="bg-[#0f1924] border border-slate-800 p-4 rounded-xl">
+            <span class="text-[11px] font-mono-code text-slate-500 uppercase tracking-wider block mb-1">Course</span>
+            <span class="text-base font-bold text-emerald-400 font-mono-code">IoT</span>
+          </div>
+          <div class="bg-[#0f1924] border border-slate-800 p-4 rounded-xl">
+            <span class="text-[11px] font-mono-code text-slate-500 uppercase tracking-wider block mb-1">Supervised By</span>
+            <span class="text-base font-bold text-slate-100">Dr. Hany H. Ahmad</span>
+          </div>
+          <div class="bg-[#0f1924] border border-slate-800 p-4 rounded-xl">
+            <span class="text-[11px] font-mono-code text-slate-500 uppercase tracking-wider block mb-1">Teaching Assistant</span>
+            <span class="text-base font-bold text-cyan-400">Eng. Maha</span>
+          </div>
+        </div>
+
+        <!-- Team Members Card -->
+        <div class="bg-[#0f1924] border border-slate-800 p-4 rounded-xl max-w-4xl mx-auto text-left">
+          <span class="text-[11px] font-mono-code text-slate-500 uppercase tracking-wider block mb-2.5">Team Members</span>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+            <div class="bg-[#070d14] border border-slate-800/80 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-emerald-300 text-center">
+              Mohamed Gehad
+            </div>
+            <div class="bg-[#070d14] border border-slate-800/80 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 text-center">
+              Ahmed Mohamed
+            </div>
+            <div class="bg-[#070d14] border border-slate-800/80 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 text-center">
+              Mohamed Ezzat
+            </div>
+            <div class="bg-[#070d14] border border-slate-800/80 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 text-center">
+              Mohamed Taha
+            </div>
+            <div class="bg-[#070d14] border border-slate-800/80 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 text-center col-span-2 sm:col-span-1">
+              Mohamed Saad
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEM STATEMENT -->
+    <section class="slide" data-title="Problem Statement" data-notes="Conventional plant monitoring setups face four major engineering challenges: irregular watering causing root rot, repetitive alert spam that causes user fatigue, continuous Wi-Fi active current draining batteries, and rapid soil probe corrosion from constant DC voltage.">
+      <div class="max-w-5xl mx-auto w-full">
+        <div class="mb-8">
+          <span class="text-emerald-400 font-mono-code text-xs uppercase tracking-widest">01 // Problem Statement</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Key Challenges in Conventional Plant Care</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-[#0f1924] border border-slate-800 hover:border-rose-500/40 p-6 rounded-2xl transition">
+            <div class="w-11 h-11 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Irregular Irrigation &amp; Root Rot</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Guesswork leads either to dehydration or over-watering, causing oxygen deprivation and fungal <strong class="text-slate-200">root rot</strong>.
+            </p>
+          </div>
+
+          <div class="bg-[#0f1924] border border-slate-800 hover:border-amber-500/40 p-6 rounded-2xl transition">
+            <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Repetitive Alert Spamming</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Basic threshold scripts dispatch notifications every few seconds while soil stays dry, causing <strong class="text-slate-200">alert fatigue</strong>.
+            </p>
+          </div>
+
+          <div class="bg-[#0f1924] border border-slate-800 hover:border-cyan-500/40 p-6 rounded-2xl transition">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">High Power Consumption in Active Mode</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Keeping the ESP32 CPU and Wi-Fi radio continuously active draws <span class="font-mono-code text-cyan-300">80–160 mA</span>, rapidly draining battery supplies.
+            </p>
+          </div>
+
+          <div class="bg-[#0f1924] border border-slate-800 hover:border-emerald-500/40 p-6 rounded-2xl transition">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Soil Sensor Electrolysis &amp; Corrosion</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Continuous DC excitation inside wet soil accelerates <strong class="text-slate-200">electrolysis and probe oxidation</strong>, degrading sensor lifespan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: SYSTEM ARCHITECTURE (3 CARDS SIDE-BY-SIDE LTR) -->
+    <section class="slide" data-title="System Architecture" data-notes="Our system follows a clean three-stage end-to-end pipeline: Stage 1 captures temperature, air humidity, and soil moisture; Stage 2 processes and calibrates readings on the ESP32 while persisting state across Deep Sleep in RTC memory; Stage 3 pushes time-series telemetry to InfluxDB Cloud and triggers multi-channel alerts.">
+      <div class="max-w-6xl mx-auto w-full">
+        <div class="mb-8 text-center">
+          <span class="text-emerald-400 font-mono-code text-xs uppercase tracking-widest">02 // System Architecture</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">End-to-End Data Flow &amp; Pipeline</h2>
+        </div>
+
+        <div class="bg-[#0b131d] border border-slate-800 p-6 rounded-3xl">
+          <div class="flex flex-col md:flex-row items-stretch justify-between gap-3">
+            
+            <!-- Stage 1: Sensing Layer -->
+            <div class="flex-1 min-w-0 bg-[#0f1924] border border-emerald-500/40 p-5 rounded-2xl flex flex-col justify-between glow-card">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[11px] font-mono-code text-emerald-400 font-bold">1. SENSING LAYER</span>
+                  <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+                </div>
+                <h3 class="text-base font-bold text-white mb-2">Environmental Sensing</h3>
+              </div>
+              <ul class="text-xs text-slate-300 space-y-2">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span><strong>DHT11:</strong> Ambient Temp &amp; Humidity</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span><strong>Soil Probe:</strong> 12-bit ADC Moisture</span></li>
+              </ul>
+            </div>
+
+            <!-- Arrow 1 (LTR Right Arrow) -->
+            <div class="flex items-center justify-center text-emerald-400 shrink-0 py-1 md:py-0">
+              <svg class="w-6 h-6 hidden md:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              <svg class="w-6 h-6 md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            </div>
+
+            <!-- Stage 2: Edge & Power Management -->
+            <div class="flex-1 min-w-0 bg-[#0f1924] border border-cyan-500/40 p-5 rounded-2xl flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[11px] font-mono-code text-cyan-400 font-bold">2. EDGE &amp; POWER</span>
+                  <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                </div>
+                <h3 class="text-base font-bold text-white mb-2">Edge Processing &amp; Sleep</h3>
+              </div>
+              <ul class="text-xs text-slate-300 space-y-2">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span><span>Calibration to <code class="font-mono-code text-cyan-300">0–100%</code> scale</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span><span><strong>Deep Sleep</strong> + RTC state retention</span></li>
+              </ul>
+            </div>
+
+            <!-- Arrow 2 (LTR Right Arrow) -->
+            <div class="flex items-center justify-center text-cyan-400 shrink-0 py-1 md:py-0">
+              <svg class="w-6 h-6 hidden md:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              <svg class="w-6 h-6 md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            </div>
+
+            <!-- Stage 3: Cloud & Multi-Channel Alerts -->
+            <div class="flex-1 min-w-0 bg-[#0f1924] border border-indigo-500/40 p-5 rounded-2xl flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[11px] font-mono-code text-indigo-400 font-bold">3. CLOUD &amp; ALERTS</span>
+                  <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+                </div>
+                <h3 class="text-base font-bold text-white mb-2">Cloud &amp; Notifications</h3>
+              </div>
+              <ul class="text-xs text-slate-300 space-y-2">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span><span><strong>InfluxDB Cloud:</strong> Time-Series DB</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span><span><strong>Telegram / ntfy / Gmail SMTP</strong></span></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: HARDWARE & SENSOR PROTECTION -->
+    <section class="slide" data-title="Hardware & Sensor Protection" data-notes="A key hardware design optimization is switched power control. Instead of wiring the soil moisture sensor directly to 3.3V, we power it via GPIO 27 for only 200 milliseconds during sampling—keeping the duty cycle below 0.7% to prevent electrolysis corrosion—while averaging 10 consecutive ADC samples to eliminate signal noise.">
+      <div class="max-w-5xl mx-auto w-full">
+        <div class="mb-6">
+          <span class="text-emerald-400 font-mono-code text-xs uppercase tracking-widest">03 // Hardware &amp; Protection</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Hardware Pinout &amp; Anti-Corrosion Design</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Pinout Table -->
+          <div class="lg:col-span-7 bg-[#0f1924] border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>ESP32 Pinout Mapping</span>
+              </h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-800 text-slate-400 font-mono-code">
+                      <th class="pb-3">Component</th>
+                      <th class="pb-3">ESP32 Pin</th>
+                      <th class="pb-3">Signal Type</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/60">
+                    <tr>
+                      <td class="py-3 font-semibold text-white">DHT11 (Temp &amp; Humidity)</td>
+                      <td class="py-3 font-mono-code text-cyan-400">GPIO 4</td>
+                      <td class="py-3 text-slate-400">Digital Single-Wire</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 font-semibold text-white">Soil Moisture (Analog Out)</td>
+                      <td class="py-3 font-mono-code text-emerald-400">GPIO 34 (ADC1)</td>
+                      <td class="py-3 text-slate-400">Analog Input (10x Averaged)</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 font-semibold text-white">Soil Moisture (VCC Power)</td>
+                      <td class="py-3 font-mono-code text-amber-400">GPIO 27 (Output)</td>
+                      <td class="py-3 text-slate-400">Switched Power Control</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="mt-4 bg-[#070d14] p-3.5 rounded-xl border border-slate-800 font-mono-code text-xs text-slate-300 leading-relaxed">
+              <span class="text-slate-500">// Multi-sampling noise filter in readSoilRaw():</span><br>
+              <span class="text-cyan-400">digitalWrite</span>(SOIL_POWER_PIN, HIGH); <span class="text-amber-300">delay</span>(100);<br>
+              <span class="text-purple-400">for</span>(<span class="text-cyan-400">int</span> i=0; i&lt;10; i++) sum += <span class="text-emerald-400">analogRead</span>(34);<br>
+              <span class="text-cyan-400">digitalWrite</span>(SOIL_POWER_PIN, LOW);
+            </div>
+          </div>
+
+          <!-- Engineering Highlight -->
+          <div class="lg:col-span-5 bg-gradient-to-b from-emerald-950/40 to-[#0f1924] border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-mono-code font-bold mb-3">
+                ENGINEERING HIGHLIGHT
+              </span>
+              <h3 class="text-xl font-extrabold text-white mb-3">Anti-Corrosion Switched Power Control</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                Instead of wiring the soil probe continuously to <span class="font-mono-code text-cyan-400">3.3V</span>, it is powered through <span class="font-mono-code text-amber-400">GPIO 27</span> for only <strong>200 ms</strong> during measurement, then completely de-energized to halt electrolysis.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-4 border-t border-emerald-500/20">
+              <div class="bg-[#070d14]/80 p-3 rounded-xl">
+                <span class="text-xs text-slate-400 block">Probe Duty Cycle</span>
+                <span class="text-lg font-extrabold text-emerald-400 font-mono-code">&lt; 0.7%</span>
+              </div>
+              <div class="bg-[#070d14]/80 p-3 rounded-xl">
+                <span class="text-xs text-slate-400 block">Noise Filtering</span>
+                <span class="text-lg font-extrabold text-cyan-400 font-mono-code">10x Samples</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: INTERACTIVE HYSTERESIS & ANTI-SPAM DEMO -->
+    <section class="slide" data-title="Hysteresis & Anti-Spam Logic" data-notes="To prevent notification spam, we implemented a 10% hysteresis deadband. Dragging the simulated moisture slider below 30% triggers a single alert and locks the waterAlertSent flag to true. Even if readings fluctuate between 30% and 39%, no duplicate alerts are sent until watering raises moisture to at least 40%.">
+      <div class="max-w-5xl mx-auto w-full">
+        <div class="mb-6">
+          <span class="text-emerald-400 font-mono-code text-xs uppercase tracking-widest">04 // Smart Software Logic</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Anti-Spam Alerting via <span class="text-cyan-400 font-mono-code">Hysteresis</span></h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Interactive Simulator -->
+          <div class="lg:col-span-7 bg-[#0f1924] border border-slate-700 p-6 rounded-2xl shadow-xl">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-sm font-bold text-slate-300">Interactive Soil Moisture Simulator (Drag Slider):</span>
+              <span id="moistureValueDisplay" class="text-2xl font-black font-mono-code text-emerald-400 transition-colors duration-200">55%</span>
+            </div>
+
+            <input id="moistureSlider" type="range" min="0" max="100" value="55" class="w-full mb-3" oninput="updateHysteresisDemo(this.value)">
+            
+            <div class="flex justify-between text-xs font-mono-code text-slate-500 mb-6">
+              <span>0% (Dry)</span>
+              <span class="text-rose-400 font-bold">30% Alert Trigger</span>
+              <span class="text-emerald-400 font-bold">40% Reset</span>
+              <span>100% (Wet)</span>
+            </div>
+
+            <!-- Live Status Box -->
+            <div id="demoStatusCard" class="p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 transition-all">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span id="demoStatusTitle" class="font-bold text-emerald-300 text-sm sm:text-base">STATUS: Soil Hydrated &amp; Optimal</span>
+                <span id="demoFlagBadge" class="font-mono-code text-xs px-2.5 py-1 rounded bg-slate-900 text-emerald-400 border border-emerald-500/30">
+                  waterAlertSent = false
+                </span>
+              </div>
+              <p id="demoStatusDesc" class="text-xs text-slate-300 leading-relaxed">
+                Emergency alerts are idle. The system dispatches periodic weather-aware status updates every 10 minutes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Explanation Cards -->
+          <div class="lg:col-span-5 space-y-3.5">
+            <div class="bg-[#0f1924] border border-slate-800 p-4 rounded-xl">
+              <h4 class="font-bold text-rose-400 text-sm mb-1">1. Alert Trigger Zone (&lt; 30%)</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                When moisture drops below 30%, a single alert is dispatched across all 3 channels and <span class="font-mono-code text-slate-200">waterAlertSent</span> locks to <span class="font-mono-code text-rose-300">true</span>.
+              </p>
+            </div>
+
+            <div class="bg-[#0f1924] border border-slate-800 p-4 rounded-xl">
+              <h4 class="font-bold text-amber-400 text-sm mb-1">2. Hysteresis Buffer Zone (30% – 39%)</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                A 10% deadband prevents state oscillation and duplicate notifications when ADC readings hover near the threshold.
+              </p>
+            </div>
+
+            <div class="bg-[#0f1924] border border-slate-800 p-4 rounded-xl">
+              <h4 class="font-bold text-emerald-400 text-sm mb-1">3. Hydration Reset Zone (&ge; 40%)</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Once watered above 40%, <span class="font-mono-code text-slate-200">waterAlertSent</span> resets to <span class="font-mono-code text-emerald-300">false</span>, re-arming the system for the next cycle.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: DEEP SLEEP CONCEPT & POWER COMPARISON -->
+    <section class="slide" data-title="Deep Sleep & Power Optimization" data-notes="To enable long-term battery operation, we replaced blocking delay() loops with ESP32 Deep Sleep. While active Wi-Fi mode consumes 80 to 160 milliamps, Deep Sleep shuts down the CPU, radio, and DRAM—leaving only the RTC timer active at 10 to 150 microamps, achieving over 99% power savings.">
+      <div class="max-w-5xl mx-auto w-full">
+        <div class="mb-6">
+          <span class="text-emerald-400 font-mono-code text-xs uppercase tracking-widest">05 // Power Optimization</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1"><span class="text-cyan-400 font-mono-code">Deep Sleep</span> Architecture &amp; Current Draw</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Concept & Lifecycle -->
+          <div class="lg:col-span-6 bg-[#0f1924] border border-slate-800 p-6 rounded-2xl flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                <span>What Happens During Deep Sleep?</span>
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                Instead of idling with <span class="font-mono-code text-rose-400">delay()</span>, <span class="font-mono-code text-cyan-400">Deep Sleep</span> powers down the main CPU cores, Wi-Fi transceiver, and main SRAM—keeping only the <strong class="text-emerald-400">RTC</strong> unit powered as a wake-up alarm.
+              </p>
+            </div>
+
+            <!-- Lifecycle Steps -->
+            <div class="bg-[#070d14] border border-slate-800 p-4 rounded-xl">
+              <span class="text-xs font-mono-code text-slate-400 block mb-3">EXECUTION LIFECYCLE:</span>
+              <div class="grid grid-cols-4 text-[11px] font-bold text-center gap-1.5">
+                <div class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 py-2.5 px-1 rounded-lg">1. Wake Up</div>
+                <div class="bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 py-2.5 px-1 rounded-lg">2. Sense &amp; Send</div>
+                <div class="bg-amber-500/10 border border-amber-500/30 text-amber-300 py-2.5 px-1 rounded-lg">3. Set Timer</div>
+                <div class="bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 py-2.5 px-1 rounded-lg">4. Deep Sleep</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Current Consumption Comparison -->
+          <div class="lg:col-span-6 bg-[#0f1924] border border-slate-800 p-6 rounded-2xl flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-5">Current Consumption Comparison</h3>
+              
+              <div class="space-y-5">
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                    <span class="text-slate-300">Active Mode (<span class="font-mono-code text-xs">Wi-Fi + delay()</span>)</span>
+                    <span class="font-mono-code font-bold text-rose-400">80 – 160 mA</span>
+                  </div>
+                  <div class="w-full h-3.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-rose-500 to-amber-500 w-[92%]"></div>
+                  </div>
+                  <span class="text-xs text-slate-500 mt-1 block">Depletes standard LiPo batteries within hours</span>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                    <span class="text-slate-300">Deep Sleep Mode (<span class="font-mono-code text-xs">esp_deep_sleep</span>)</span>
+                    <span class="font-mono-code font-bold text-emerald-400">10 – 150 µA</span>
+                  </div>
+                  <div class="w-full h-3.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-emerald-400 w-[2%]"></div>
+                  </div>
+                  <span class="text-xs text-emerald-400/80 mt-1 block">~1,000x lower current draw than active mode</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 leading-relaxed">
+              <strong>Result:</strong> Over <strong>99% energy reduction</strong> during idle intervals, enabling autonomous battery or solar-powered deployment.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: RTC SUBSYSTEM & MEMORY PERSISTENCE -->
+    <section class="slide" data-title="RTC Subsystem & Memory Persistence" data-notes="Waking from Deep Sleep triggers a full hardware reset, wiping standard DRAM variables. We solved this using the ESP32 internal RTC Subsystem, which consists of three components: the RTC Timer to schedule wakeups, 8KB of low-power RTC SRAM where we persist waterAlertSent and bootCount via RTC_DATA_ATTR, and the ULP Co-processor.">
+      <div class="max-w-5xl mx-auto w-full">
+        <div class="mb-5">
+          <span class="text-emerald-400 font-mono-code text-xs uppercase tracking-widest">06 // RTC Subsystem &amp; Memory</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">State Persistence via <span class="text-cyan-400 font-mono-code">RTC</span> Memory</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Left: Problem & RTC_DATA_ATTR Code -->
+          <div class="lg:col-span-6 bg-[#0f1924] border border-slate-800 p-5 rounded-2xl flex flex-col justify-between">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-white mb-2">Reset Challenge &amp; <span class="text-cyan-400 font-mono-code">RTC_DATA_ATTR</span></h3>
+              <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                Waking from <span class="font-mono-code text-cyan-400">Deep Sleep</span> executes a full chip reset, erasing standard <span class="font-mono-code">DRAM</span>. To prevent duplicate alerts across sleep cycles, critical state flags are stored in <strong class="text-emerald-400">RTC SRAM</strong>:
+              </p>
+
+              <div class="bg-[#070d14] p-3.5 rounded-xl border border-slate-800 font-mono-code text-xs text-slate-300 space-y-1.5 leading-relaxed">
+                <span class="text-slate-500">// Persisted in 8KB RTC SRAM across Deep Sleep:</span><br>
+                <span class="text-purple-400">RTC_DATA_ATTR</span> <span class="text-cyan-400">bool</span> waterAlertSent = <span class="text-amber-400">false</span>;<br>
+                <span class="text-purple-400">RTC_DATA_ATTR</span> <span class="text-cyan-400">int</span>  bootCount = <span class="text-emerald-400">0</span>;
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+              <span>Retains alert lock state</span>
+              <span>Tracks wake cycles (<span class="font-mono-code text-cyan-400">bootCount</span>)</span>
+            </div>
+          </div>
+
+          <!-- Right: 3 Components of RTC Subsystem -->
+          <div class="lg:col-span-6 bg-[#0f1924] border border-cyan-500/30 p-5 rounded-2xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base sm:text-lg font-bold text-white">Internal RTC Subsystem Architecture</h3>
+                <span class="text-xs font-mono-code bg-cyan-500/15 text-cyan-400 px-2.5 py-1 rounded-full">3 Core Units</span>
+              </div>
+
+              <div class="space-y-3">
+                <!-- Component 1 -->
+                <div class="bg-[#070d14] border border-slate-800 p-3 rounded-xl flex items-center gap-3.5">
+                  <div class="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 font-mono-code font-bold text-xs flex items-center justify-center shrink-0">01</div>
+                  <div>
+                    <h4 class="font-bold text-white text-sm font-mono-code">RTC Timer</h4>
+                    <p class="text-xs text-slate-400">Precision wake-up alarm counter.</p>
+                  </div>
+                </div>
+
+                <!-- Component 2 -->
+                <div class="bg-[#070d14] border border-emerald-500/40 p-3 rounded-xl flex items-center gap-3.5">
+                  <div class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono-code font-bold text-xs flex items-center justify-center shrink-0">02</div>
+                  <div>
+                    <h4 class="font-bold text-emerald-400 text-sm font-mono-code">RTC Memory (8KB SRAM)</h4>
+                    <p class="text-xs text-slate-300">Low-power retention RAM for state persistence.</p>
+                  </div>
+                </div>
+
+                <!-- Component 3 -->
+                <div class="bg-[#070d14] border border-slate-800 p-3 rounded-xl flex items-center gap-3.5">
+                  <div class="w-9 h-9 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-400 font-mono-code font-bold text-xs flex items-center justify-center shrink-0">03</div>
+                  <div>
+                    <h4 class="font-bold text-white text-sm font-mono-code">ULP Co-processor</h4>
+                    <p class="text-xs text-slate-400">Ultra-low-power sensor polling unit.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: CONTEXT-AWARE TELEGRAM ENGAGEMENT -->
+    <section class="slide" data-title="Context-Aware Telegram Reports" data-notes="To enhance user engagement when the plant is healthy, every 20 wake cycles the ESP32 selects a context-aware status message using the hardware random number generator esp_random(), adapting dynamically to hot, mild, or cold ambient conditions.">
+      <div class="max-w-5xl mx-auto w-full">
+        <div class="mb-6">
+          <span class="text-emerald-400 font-mono-code text-xs uppercase tracking-widest">07 // Context-Aware UX</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Weather-Adaptive <span class="text-sky-400">Telegram</span> Check-Ins</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Weather Condition Selector -->
+          <div class="lg:col-span-5 space-y-3">
+            <p class="text-xs sm:text-sm text-slate-400 mb-2 leading-relaxed">
+              Every 20 wake cycles (<span class="font-mono-code text-cyan-400">bootCount % 20 == 0</span>), the firmware picks a message via hardware <span class="font-mono-code text-emerald-400">esp_random()</span> tailored to ambient temperature:
+            </p>
+
+            <button onclick="setWeatherPreview('hot')" id="btn-hot" class="w-full text-left p-3.5 rounded-xl border border-slate-800 bg-[#0f1924] hover:border-rose-500/50 transition flex items-center justify-between">
+              <div>
+                <span class="font-bold text-rose-400 text-sm block">Hot Environment (&ge; 32&deg;C)</span>
+                <span class="text-xs text-slate-400">Soil hydrated under high heat stress</span>
+              </div>
+              <span class="text-xs font-mono-code text-rose-400 px-2 py-0.5 rounded bg-rose-500/10">HOT</span>
+            </button>
+
+            <button onclick="setWeatherPreview('chill')" id="btn-chill" class="w-full text-left p-3.5 rounded-xl border border-emerald-500 bg-emerald-500/10 transition flex items-center justify-between">
+              <div>
+                <span class="font-bold text-emerald-400 text-sm block">Mild Environment (15&deg;C – 31&deg;C)</span>
+                <span class="text-xs text-slate-300">Optimal growth and hydration conditions</span>
+              </div>
+              <span class="text-xs font-mono-code text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/15">MILD</span>
+            </button>
+
+            <button onclick="setWeatherPreview('cold')" id="btn-cold" class="w-full text-left p-3.5 rounded-xl border border-slate-800 bg-[#0f1924] hover:border-cyan-500/50 transition flex items-center justify-between">
+              <div>
+                <span class="font-bold text-cyan-400 text-sm block">Cold Environment (&le; 15&deg;C)</span>
+                <span class="text-xs text-slate-400">Low ambient temperature advisory</span>
+              </div>
+              <span class="text-xs font-mono-code text-cyan-400 px-2 py-0.5 rounded bg-cyan-500/10">COLD</span>
+            </button>
+          </div>
+
+          <!-- Mock Telegram Chat Window -->
+          <div class="lg:col-span-7 bg-[#0b141e] border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+            <div class="bg-[#17212b] px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-mono-code font-bold text-xs">
+                  BOT
+                </div>
+                <div>
+                  <h4 class="font-bold text-white text-sm">Smart Plant Monitor (CallMeBot API)</h4>
+                  <span class="text-xs text-sky-400">online • ESP32 Client</span>
+                </div>
+              </div>
+              <button onclick="cycleWeatherQuote()" class="text-xs bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 px-3 py-1.5 rounded-lg border border-sky-500/30 transition">
+                Next Quote
+              </button>
+            </div>
+
+            <div class="p-6 bg-[#0e1621] min-h-[210px] flex flex-col justify-end">
+              <div class="bg-[#182533] border border-slate-700/70 rounded-2xl rounded-tl-none p-4 max-w-md shadow-md">
+                <p id="tgQuoteText" class="text-sm text-white leading-relaxed mb-3">
+                  Soil hydration is optimal and the weather is mild. Everything is under control!
+                </p>
+                <div id="tgStatsText" class="text-xs font-mono-code text-slate-300 border-t border-slate-700/80 pt-2.5 space-y-1">
+                  <div>Soil Moisture: 64%</div>
+                  <div>Temp: 24.5°C | Air Humidity: 52.0%</div>
+                </div>
+                <span class="text-[10px] text-slate-500 block text-right mt-2 font-mono-code">Delivered via HTTP GET • Boot #20</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: CLOUD DATABASE & MULTI-CHANNEL ALERTS -->
+    <section class="slide" data-title="Cloud Telemetry & Notifications" data-notes="All telemetry metrics—temperature, humidity, raw ADC soil value, calibrated soil percentage, and cumulative boot count—are logged to InfluxDB Cloud for historical time-series visualization, while critical alerts are distributed simultaneously across Telegram, ntfy, and encrypted Gmail SMTP.">
+      <div class="max-w-5xl mx-auto w-full">
+        <div class="mb-6">
+          <span class="text-emerald-400 font-mono-code text-xs uppercase tracking-widest">08 // Cloud &amp; Observability</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Cloud Time-Series Storage &amp; Multi-Channel Alerts</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- InfluxDB Card -->
+          <div class="bg-[#0f1924] border border-slate-800 p-6 rounded-2xl flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h3 class="text-lg font-bold text-white">InfluxDB Cloud (Time-Series)</h3>
+                <span class="text-xs font-mono-code bg-purple-500/20 text-purple-300 px-2.5 py-1 rounded">measurement: environment</span>
+              </div>
+              <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                Logs 5 structured telemetry fields per wake cycle to build real-time dashboards and track long-term environmental trends:
+              </p>
+              <div class="flex flex-wrap gap-2 font-mono-code text-xs mb-5">
+                <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-rose-400">temperature</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-cyan-400">humidity</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-amber-400">soil_raw</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-emerald-400">soil_percent</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-purple-400">boot_count</span>
+              </div>
+            </div>
+            <div class="bg-[#070d14] border border-dashed border-slate-700 rounded-xl p-4 text-center text-xs text-slate-400">
+              <strong>Live Integration Ready:</strong> Verified with InfluxDB v2 Cloud &amp; Wokwi ESP32 Simulation.
+            </div>
+          </div>
+
+          <!-- Multi-channel Alerts Card -->
+          <div class="bg-[#0f1924] border border-slate-800 p-6 rounded-2xl flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-4">3 Redundant Notification Channels</h3>
+              <div class="space-y-3">
+                <div class="p-3.5 rounded-xl bg-[#070d14] border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <span class="font-bold text-sky-400 text-sm block">Telegram (CallMeBot API)</span>
+                    <span class="text-xs text-slate-400">Instant dehydration alerts &amp; weather check-ins</span>
+                  </div>
+                  <span class="font-mono-code text-xs text-slate-500">HTTP GET</span>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-[#070d14] border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <span class="font-bold text-emerald-400 text-sm block">ntfy.sh Push Notifications</span>
+                    <span class="text-xs text-slate-400">Lightweight pub/sub mobile push alerts</span>
+                  </div>
+                  <span class="font-mono-code text-xs text-slate-500">HTTP POST</span>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-[#070d14] border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <span class="font-bold text-amber-400 text-sm block">Gmail SMTP (ReadyMail TLS)</span>
+                    <span class="text-xs text-slate-400">Encrypted email alerts for formal logging</span>
+                  </div>
+                  <span class="font-mono-code text-xs text-slate-500">Port 587 TLS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: FUTURE WORK & CONCLUSION -->
+    <section class="slide" data-title="Future Work & Conclusion" data-notes="For future expansion, this architecture can easily be upgraded to a closed-loop automated irrigation system using a water pump and relay, powered completely off-grid via a solar panel and LiPo battery thanks to our Deep Sleep optimization. Thank you for listening—we are ready for any questions and our live demo.">
+      <div class="max-w-5xl mx-auto w-full text-center">
+        <span class="text-emerald-400 font-mono-code text-xs uppercase tracking-widest">09 // Future Roadmap</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 mb-8">Future Enhancements &amp; Conclusion</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-left mb-10">
+          <div class="bg-[#0f1924] border border-slate-800 p-6 rounded-2xl">
+            <span class="inline-block font-mono-code text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded mb-3">PHASE 01</span>
+            <h3 class="text-base font-bold text-white mb-2">Closed-Loop Automated Irrigation</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Integrate a 5V submersible water pump via a <span class="font-mono-code text-cyan-400">Relay Module</span> to automate watering whenever moisture drops below 30%.
+            </p>
+          </div>
+
+          <div class="bg-[#0f1924] border border-slate-800 p-6 rounded-2xl">
+            <span class="inline-block font-mono-code text-xs text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded mb-3">PHASE 02</span>
+            <h3 class="text-base font-bold text-white mb-2">Solar-Powered Autonomous Node</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Leverage our <span class="font-mono-code text-emerald-400">Deep Sleep</span> power profile to run off-grid outdoors using a LiPo battery and miniature solar panel.
+            </p>
+          </div>
+
+          <div class="bg-[#0f1924] border border-slate-800 p-6 rounded-2xl">
+            <span class="inline-block font-mono-code text-xs text-cyan-400 bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-1 rounded mb-3">PHASE 03</span>
+            <h3 class="text-base font-bold text-white mb-2">Ambient Light &amp; Plant Profiles</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Add an <span class="font-mono-code text-amber-400">LDR / BH1750</span> lux sensor to track daily sunlight exposure and customize thresholds per plant species.
+            </p>
+          </div>
+        </div>
+
+        <div class="inline-block bg-gradient-to-r from-emerald-500/15 to-cyan-500/15 border border-emerald-500/30 px-8 py-4 rounded-2xl">
+          <p class="text-xl font-extrabold text-white">Thank You for Your Attention</p>
+          <p class="text-sm text-slate-400 mt-1">Ready for Live Simulation Demo &amp; Q&amp;A</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SPEAKER NOTES DRAWER ==================== -->
+  <div id="notesDrawer" class="fixed bottom-16 left-4 right-4 md:left-6 md:right-6 max-w-4xl mx-auto bg-[#0f1924]/95 backdrop-blur-md border border-emerald-500/40 rounded-2xl p-4 shadow-2xl z-30 hidden">
+    <div class="flex items-center justify-between mb-1.5">
+      <span class="text-xs font-mono-code font-bold text-emerald-400 uppercase tracking-wider">
+        Speaker Notes (Presentation Script):
+      </span>
+      <button onclick="toggleNotes()" class="text-xs text-slate-400 hover:text-white font-mono-code">Close [X]</button>
+    </div>
+    <p id="notesContent" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+  </div>
+
+  <!-- ==================== OVERVIEW MODAL ==================== -->
+  <div id="overviewModal" class="fixed inset-0 bg-[#070d14]/95 backdrop-blur-lg z-40 hidden p-6 md:p-8 overflow-y-auto">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xl md:text-2xl font-bold text-white">Slide Overview (10 Slides)</h3>
+        <button onclick="toggleOverview()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm text-white font-mono-code">Close (Esc)</button>
+      </div>
+      <div id="overviewGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== BOTTOM NAVIGATION BAR (LTR) ==================== -->
+  <footer class="fixed bottom-0 left-0 right-0 z-30 px-4 md:px-8 py-3 bg-[#070d14]/90 backdrop-blur-md border-t border-slate-800/70 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <button onclick="prevSlide()" id="prevBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs sm:text-sm font-bold text-white transition flex items-center gap-1.5">
+        <span>&larr;</span> Previous
+      </button>
+      <button onclick="nextSlide()" id="nextBtn" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-xs sm:text-sm font-bold text-white transition flex items-center gap-1.5">
+        Next <span>&rarr;</span>
+      </button>
+    </div>
+
+    <div class="hidden md:flex items-center gap-1.5" id="dotsContainer"></div>
+
+    <div class="flex items-center gap-3">
+      <button onclick="toggleNotes()" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-emerald-400 border border-slate-700 transition">
+        Speaker Notes
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    // Initialize Dots & Overview
+    const dotsContainer = document.getElementById('dotsContainer');
+    const overviewGrid = document.getElementById('overviewGrid');
+
+    slides.forEach((slide, index) => {
+      // Dot
+      const dot = document.createElement('button');
+      dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-700 transition-all';
+      dot.onclick = () => goToSlide(index);
+      dotsContainer.appendChild(dot);
+
+      // Overview Card
+      const card = document.createElement('div');
+      card.className = 'p-4 rounded-xl bg-[#0f1924] border border-slate-800 hover:border-emerald-500 cursor-pointer transition';
+      card.innerHTML = `
+        <span class="text-xs font-mono-code text-emerald-400">SLIDE ${index + 1}</span>
+        <h4 class="font-bold text-white mt-1 text-sm">${slide.dataset.title}</h4>
+      `;
+      card.onclick = () => {
+        goToSlide(index);
+        toggleOverview();
+      };
+      overviewGrid.appendChild(card);
+    });
+
+    function updateUI() {
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === currentSlide);
+      });
+
+      document.getElementById('slideCounter').textContent = `Slide ${currentSlide + 1} / ${totalSlides}`;
+      document.getElementById('progressBar').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+      document.getElementById('prevBtn').disabled = currentSlide === 0;
+      document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+
+      // Update Dots
+      Array.from(dotsContainer.children).forEach((dot, i) => {
+        if (i === currentSlide) {
+          dot.className = 'w-7 h-2.5 rounded-full bg-emerald-400 transition-all';
+        } else {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-700 hover:bg-slate-500 transition-all';
+        }
+      });
+
+      // Update Speaker Notes
+      document.getElementById('notesContent').textContent = slides[currentSlide].dataset.notes || '';
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateUI();
+      }
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateUI();
+    }
+
+    function toggleNotes() {
+      document.getElementById('notesDrawer').classList.toggle('hidden');
+    }
+
+    function toggleOverview() {
+      document.getElementById('overviewModal').classList.toggle('hidden');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // Standard LTR Keyboard Navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+      if (e.key.toLowerCase() === 'g') toggleOverview();
+      if (e.key.toLowerCase() === 'f') toggleFullscreen();
+      if (e.key === 'Escape') {
+        document.getElementById('overviewModal').classList.add('hidden');
+        document.getElementById('notesDrawer').classList.add('hidden');
+      }
+    });
+
+    // ==================== SLIDE 5: HYSTERESIS DEMO LOGIC ====================
+    let demoAlertSent = false;
+
+    function updateHysteresisDemo(val) {
+      const moisture = parseInt(val, 10);
+      const valueDisplay = document.getElementById('moistureValueDisplay');
+      const slider = document.getElementById('moistureSlider');
+      valueDisplay.textContent = moisture + '%';
+
+      const card = document.getElementById('demoStatusCard');
+      const title = document.getElementById('demoStatusTitle');
+      const desc = document.getElementById('demoStatusDesc');
+      const badge = document.getElementById('demoFlagBadge');
+
+      let activeHex = '#10b981';
+      let activeGlow = 'rgba(16, 185, 129, 0.8)';
+
+      if (moisture < 30) {
+        activeHex = '#f43f5e';
+        activeGlow = 'rgba(244, 63, 94, 0.8)';
+        valueDisplay.className = 'text-2xl font-black font-mono-code text-rose-400 transition-colors duration-200';
+
+        if (!demoAlertSent) {
+          demoAlertSent = true;
+          card.className = 'p-4 rounded-xl border border-rose-500 bg-rose-500/15 transition-all';
+          title.className = 'font-bold text-rose-400 text-sm sm:text-base';
+          title.textContent = 'ALERT DISPATCHED: Soil Moisture Critical (< 30%)';
+          desc.textContent = 'Single alert sent via Telegram, ntfy, and Gmail. Flag locked to prevent duplicate notifications.';
+        } else {
+          card.className = 'p-4 rounded-xl border border-rose-500/60 bg-rose-500/10 transition-all';
+          title.className = 'font-bold text-rose-300 text-sm sm:text-base';
+          title.textContent = 'SUPPRESSED: Soil Still Dry (Anti-Spam Active)';
+          desc.textContent = 'Duplicate alerts are blocked because waterAlertSent is already set to true.';
+        }
+      } else if (moisture >= 30 && moisture < 40) {
+        if (demoAlertSent) {
+          activeHex = '#f59e0b';
+          activeGlow = 'rgba(245, 158, 11, 0.8)';
+          valueDisplay.className = 'text-2xl font-black font-mono-code text-amber-400 transition-colors duration-200';
+
+          card.className = 'p-4 rounded-xl border border-amber-500/60 bg-amber-500/10 transition-all';
+          title.className = 'font-bold text-amber-300 text-sm sm:text-base';
+          title.textContent = 'BUFFER ZONE: Hysteresis Deadband (30% - 39%)';
+          desc.textContent = 'Waiting for soil moisture to reach at least 40% before resetting the alert flag.';
+        } else {
+          activeHex = '#f59e0b';
+          activeGlow = 'rgba(245, 158, 11, 0.8)';
+          valueDisplay.className = 'text-2xl font-black font-mono-code text-amber-400 transition-colors duration-200';
+
+          card.className = 'p-4 rounded-xl border border-amber-500/40 bg-amber-500/10 transition-all';
+          title.className = 'font-bold text-amber-300 text-sm sm:text-base';
+          title.textContent = 'BUFFER ZONE: Approaching Trigger Threshold (30% - 39%)';
+          desc.textContent = 'Moisture is in the deadband buffer above the 30% alert trigger. Normal monitoring active.';
+        }
+      } else {
+        if (demoAlertSent) {
+          demoAlertSent = false;
+          activeHex = '#06b6d4';
+          activeGlow = 'rgba(6, 182, 212, 0.8)';
+          valueDisplay.className = 'text-2xl font-black font-mono-code text-cyan-400 transition-colors duration-200';
+
+          card.className = 'p-4 rounded-xl border border-cyan-500 bg-cyan-500/15 transition-all';
+          title.className = 'font-bold text-cyan-300 text-sm sm:text-base';
+          title.textContent = 'RESET: Plant Watered (>= 40%)';
+          desc.textContent = 'Soil moisture exceeded 40%. Flag reset to false and periodic weather reports resumed.';
+        } else {
+          activeHex = '#10b981';
+          activeGlow = 'rgba(16, 185, 129, 0.8)';
+          valueDisplay.className = 'text-2xl font-black font-mono-code text-emerald-400 transition-colors duration-200';
+
+          card.className = 'p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 transition-all';
+          title.className = 'font-bold text-emerald-300 text-sm sm:text-base';
+          title.textContent = 'STATUS: Soil Hydrated & Optimal';
+          desc.textContent = 'Emergency alerts are idle. The system dispatches periodic weather-aware status updates every 10 minutes.';
+        }
+      }
+
+      slider.style.setProperty('--slider-color', activeHex);
+      slider.style.setProperty('--slider-glow', activeGlow);
+      slider.style.setProperty('--slider-pct', moisture + '%');
+
+      badge.textContent = `waterAlertSent = ${demoAlertSent}`;
+      badge.className = demoAlertSent 
+        ? 'font-mono-code text-xs px-2.5 py-1 rounded bg-slate-900 text-rose-400 border border-rose-500/40'
+        : 'font-mono-code text-xs px-2.5 py-1 rounded bg-slate-900 text-emerald-400 border border-emerald-500/30';
+    }
+
+    // ==================== SLIDE 8: TELEGRAM WEATHER QUOTES ====================
+    const weatherData = {
+      hot: {
+        temp: '34.5°C',
+        hum: '38.0%',
+        soil: '58%',
+        quotes: [
+          'Soil hydration is good, though ambient heat is high (above 32°C). Consider providing shade.',
+          'Water levels are stable, but high ambient temperatures are increasing evaporation rates.',
+          'Hydration check passed! Keeping roots cool while ambient heat peaks today.'
+        ]
+      },
+      chill: {
+        temp: '24.5°C',
+        hum: '52.0%',
+        soil: '64%',
+        quotes: [
+          'Soil hydration is optimal and the weather is mild. Everything is under control!',
+          'Status Report: Well-hydrated with ideal ambient temperature and humidity.',
+          'Environmental conditions are balanced. No irrigation action required.'
+        ]
+      },
+      cold: {
+        temp: '12.5°C',
+        hum: '68.0%',
+        soil: '61%',
+        quotes: [
+          'Soil moisture is sufficient, but ambient temperature has dropped below 15°C.',
+          'Hydration levels are steady; consider sheltering from cold drafts tonight.',
+          'Cold weather advisory: Water consumption slows down in low temperatures.'
+        ]
+      }
+    };
+
+    let currentWeather = 'chill';
+    let quoteIndex = 0;
+
+    function setWeatherPreview(type) {
+      currentWeather = type;
+      quoteIndex = 0;
+
+      ['hot', 'chill', 'cold'].forEach(t => {
+        const btn = document.getElementById('btn-' + t);
+        if (t === type) {
+          btn.className = 'w-full text-left p-3.5 rounded-xl border border-emerald-500 bg-emerald-500/10 transition flex items-center justify-between';
+        } else {
+          btn.className = 'w-full text-left p-3.5 rounded-xl border border-slate-800 bg-[#0f1924] hover:border-slate-600 transition flex items-center justify-between';
+        }
+      });
+
+      renderTelegramCard();
+    }
+
+    function cycleWeatherQuote() {
+      const list = weatherData[currentWeather].quotes;
+      quoteIndex = (quoteIndex + 1) % list.length;
+      renderTelegramCard();
+    }
+
+    function renderTelegramCard() {
+      const data = weatherData[currentWeather];
+      document.getElementById('tgQuoteText').textContent = data.quotes[quoteIndex];
+      document.getElementById('tgStatsText').innerHTML = `
+        <div>Soil Moisture: ${data.soil}</div>
+        <div>Temp: ${data.temp} | Air Humidity: ${data.hum}</div>
+      `;
+    }
+
+    // Init
+    updateUI();
+  </script>
+</body>
+</html>
